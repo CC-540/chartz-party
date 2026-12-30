@@ -35,25 +35,40 @@
     <div class="card"><h3>⚡ Fast Alerts</h3><p>Get pinged the second a setup triggers.</p></div>
     <div class="card"><h3>🧠 Learn</h3><p>Understand why a trade works, not just copy it.</p></div>
   </div>
-    <div class="x-section">
-    <a id="xCard" class="x-card" href="https://x.com/robw00ds" target="_blank">
-      <img id="xImg" src="" alt="">
-      <div class="x-info"><b id="xTitle">Loading...</b><p id="xDesc"></p></div>
-    </a>
-  </div>
 
 <script>
-const profileUrl = "https://x.com/robw00ds";
-fetch("https://api.microlink.io/?url=" + encodeURIComponent(profileUrl) + "&meta=true&screenshot=false")
-  .then(r => r.json())
-  .then(d => {
-    document.getElementById("xImg").src = d.data.image?.url || "";
-    document.getElementById("xTitle").textContent = d.data.title || "View on X";
-    document.getElementById("xDesc").textContent = d.data.description || "";
-  })
-  .catch(() => {
-    document.getElementById("xTitle").textContent = "View on X";
-  });
+
+  const profiles = [
+  "https://x.com/TraderSveezy",
+  "https://x.com/MintScript_io",
+  "https://x.com/robw00ds",
+  "https://x.com/Frankie_HiNRG",
+  "https://x.com/micro_minimus",
+  "https://x.com/neilarora16",
+  "https://x.com/A_soultrades",
+  "https://x.com/Stefan_B_Trades",
+  "https://x.com/SailorManCrypto",
+  "https://x.com/astekz",
+  "https://x.com/LordMalkinzon",
+  "https://x.com/Bubbatrading9",
+  "https://x.com/0xLionsTrade",
+  "https://x.com/Positivity73132",
+];
+const list = document.getElementById("xList");
+profiles.forEach(url => {
+  const a = document.createElement("a");
+  a.className = "x-card"; a.href = url; a.target = "_blank";
+  a.innerHTML = `<img src="" alt=""><div class="x-info"><b>Loading...</b><p></p></div>`;
+  list.appendChild(a);
+  fetch("https://api.microlink.io/?url=" + encodeURIComponent(url) + "&meta=true&screenshot=false")
+    .then(r => r.json())
+    .then(d => {
+      a.querySelector("img").src = d.data.image?.url || "";
+      a.querySelector("b").textContent = d.data.title || "View on X";
+      a.querySelector("p").textContent = d.data.description || "";
+    })
+    .catch(() => { a.querySelector("b").textContent = "View on X"; });
+});
   </script>
   <footer>© 2026 chartz.party - All rights reserved</footer>
 </body>
