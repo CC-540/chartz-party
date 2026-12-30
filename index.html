@@ -32,7 +32,7 @@
 <img src="pepe.jpg" class="top-logo" alt="cheers mfers">
   <div class="hero">
     <h1>CHARTZ<span>.PARTY</span></h1>
-    <p>Real charts. Real setups. No fluff. Join the <h2>PARTY</h2> 🎉🎊🪅</p>
+    <p>Real charts. Real setups. No fluff. Join the PARTY 🎉🎊🪅</p>
 <!--     <a class="btn" href="https://t.me/">Join Telegram</a>
   </div>
  <div class="cards">
@@ -81,6 +81,7 @@ profiles.forEach((url) => {
   const handle = url.split("/").pop();
   const a = document.createElement("a");
   a.className = "x-card"; a.href = url; a.target = "_blank";
+  a.style.background = `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`;
   a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt="@${handle}"><div class="x-info"><b>@${handle}</b></div>`;
   list.appendChild(a);
 });
