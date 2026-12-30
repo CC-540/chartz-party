@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHARTZ.PARTY - Trade Smarter</title>
 <style>
-  body { margin:0; background:#0a0a0a; color:white; font-family:courier new, sans-serif; text-align:center; }
+  body { margin:0; background:#0a0a0a; color:white; font-family:courier new; text-align:center; }
   .hero { padding:100px 20px; }
-  h1 { font-size:64px; margin:0; letter-spacing:-2px; }
+  h1 { font-size:64px; margin:0; }
   h1 span { color:#00ff88; }
   p { color:#aaa; font-size:18px; max-width:500px; margin:20px auto; }
   .btn { background:#00ff88; color:black; padding:15px 30px; border-radius:30px; font-weight:bold; text-decoration:none; display:inline-block; margin-top:10px; }
@@ -16,15 +16,15 @@
   .card h3 { margin:0 0 10px 0; }
   .card p { font-size:14px; }
  .x-section { padding:40px 20px; }
-  .x-section h2 { font-size:28px; color:#00ff88; letter-spacing:-2px; }
+  .x-section h2 { font-size:28px; color:#00ff88; }
   .x-list { display:flex; flex-direction:column; gap:15px; max-width:800px; margin:0 auto; }
   .x-card { background:#000; border:1px solid #222; border-radius:12px; display:flex; flex-direction:row; align-items:center; text-align:left; overflow:hidden; text-decoration:none; color:white; }
-  .x-card img { width:75px; height:75px; min-width:75px; object-fit:cover; flex-shrink:0; display:block; background:#111; }
+  .x-card img { width:100px; height:100px; min-width:100px; object-fit:cover; flex-shrink:0; display:block; background:#111; }
   .x-info { padding:20px; flex:1; min-width:0; }
   .x-info b { font-size:19px; color:white; }
   .x-info p { font-size:15px; margin:8px 0 0; text-align:left; color:#ccc; }
-  @media (max-width:333px) { .x-card img { width:75px; height:75px; min-width:75px; } }
-  footer { color:#555; padding:40px; font-size:13px; }
+  @media (max-width:500px) { .x-card img { width:100px; height:100px; min-width:100px; } }
+  footer { color:#555; padding:40px; font-size:12px; }
 </style>
 </head>
 <body>
@@ -56,13 +56,30 @@ const profiles = [
   "https://x.com/Bubbatrading9",
   "https://x.com/0xLionsTrade",
   "https://x.com/Positivity73132",
+  "https://x.com/lunanomacrypto",
+  "https://x.com/gxdma",
+  "https://x.com/Justpit5",
+  "https://x.com/Krypto_Eagle",
+  "https://x.com/Crypto_Scient",
+  "https://x.com/SJosephBurns",
+  "https://x.com/olivercharts",
+  "https://x.com/mystcapital",
+  "https://x.com/0xLionsTrade",
+  "https://x.com/follis_",
+  "https://x.com/Cirmit",
+  "https://x.com/Raizelxbt",
+  "https://x.com/raizeldegendesk",
+  "https://x.com/exitpumpBTC",
+  "https://x.com/Tradermayne",
+  "https://x.com/CryptoCred",
+  
 ];
 const list = document.getElementById("xList");
 profiles.forEach((url) => {
   const handle = url.split("/").pop();
   const a = document.createElement("a");
   a.className = "x-card"; a.href = url; a.target = "_blank";
-  a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt="@${handle}"><div class="x-info"><b>@${handle}</b><p>Follow @${handle} on X →</p></div>`;
+  a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt="@${handle}"><div class="x-info"><b>@${handle}</b></div>`;
   list.appendChild(a);
 });
   </script>
