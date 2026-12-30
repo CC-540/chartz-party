@@ -15,12 +15,15 @@
   .card { background:#161616; padding:25px; border-radius:15px; width:220px; }
   .card h3 { margin:0 0 10px 0; }
   .card p { font-size:14px; }
-  .x-section { padding:40px 20px; }
-  .x-card { background:#000; border:1px solid #222; border-radius:12px; max-width:800px; margin:0 auto; display:flex; align-items:center; text-align:left; overflow:hidden; text-decoration:none; color:white; }
-  .x-card img { width:150px; height:150px; object-fit:cover; background:#111; }
-  .x-info { padding:20px; }
-  .x-info b { font-size:19px; }
-  .x-info p { font-size:15px; margin:8px 0 0; text-align:left; }
+ .x-section { padding:40px 20px; }
+  .x-section h2 { font-size:28px; }
+  .x-list { display:flex; flex-direction:column; gap:15px; max-width:800px; margin:0 auto; }
+  .x-card { background:#000; border:1px solid #222; border-radius:12px; display:flex; flex-direction:row; align-items:center; text-align:left; overflow:hidden; text-decoration:none; color:white; }
+  .x-card img { width:150px; height:150px; min-width:150px; object-fit:cover; flex-shrink:0; display:block; background:#111; }
+  .x-info { padding:20px; flex:1; min-width:0; }
+  .x-info b { font-size:19px; color:white; }
+  .x-info p { font-size:15px; margin:8px 0 0; text-align:left; color:#ccc; }
+  @media (max-width:500px) { .x-card img { width:110px; height:110px; min-width:110px; } }
   footer { color:#555; padding:40px; font-size:13px; }
 </style>
 </head>
