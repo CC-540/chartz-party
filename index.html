@@ -57,24 +57,12 @@ const profiles = [
   "https://x.com/Positivity73132",
 ];
 const list = document.getElementById("xList");
-profiles.forEach((url, i) => {
+profiles.forEach((url) => {
   const handle = url.split("/").pop();
   const a = document.createElement("a");
   a.className = "x-card"; a.href = url; a.target = "_blank";
-  a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt=""><div class="x-info"><b>@${handle}</b><p>View on X</p></div>`;
+  a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt="@${handle}"><div class="x-info"><b>@${handle}</b><p>Follow @${handle} on X →</p></div>`;
   list.appendChild(a);
-
-  // stagger requests so Microlink doesn't rate-limit
-  setTimeout(() => {
-    fetch("https://api.microlink.io/?url=" + encodeURIComponent(url) + "&meta=true")
-      .then(r => r.json())
-      .then(d => {
-        if (d.data.image?.url) a.querySelector("img").src = d.data.image.url;
-        if (d.data.title) a.querySelector("b").textContent = d.data.title;
-        if (d.data.description) a.querySelector("p").textContent = d.data.description;
-      })
-      .catch(() => {});
-  }, i * 400);
 });
   </script>
   <footer>© 2026 chartz.party - All rights reserved</footer>
