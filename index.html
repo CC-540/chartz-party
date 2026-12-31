@@ -1,3 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+
+  <title>CHARTZ.PARTY - Trade Smarter</title>
+
+  <style>
+
+    /* GENERAL */
+
+    body {
+      margin: 0;
+      background: #0a0a0a;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    /* PEPE IMAGE */
+
+    .pepe {
+      max-width: 90%;
+      height: auto;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin: 0;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: #00ff88;
+    }
+
+    p {
+      color: #aaa;
+      font-size: 14px;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    /* BUTTON */
+
+    .btn {
+      background: #00ff88;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    /* FEATURE CARDS */
+
+    .cards {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .card {
+      background: #161616;
+      padding: 25px;
+      border-radius: 15px;
+      width: 220px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px 0;
+    }
+
+    .card p {
+      font-size: 14px;
+    }
+
+    /* X SECTION */
+
+    .x-section {
+      padding: 40px 20px;
+    }
+
+    .x-section h2 {
+      font-size: 28px;
+      color: #00ff88;
+    }
+
+    .x-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* X PROFILE CARD */
+
+    .x-card {
+      background: #000;
+      border: 1px solid #222;
+      border-radius: 12px;
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      text-align: left;
+      overflow: hidden;
+
+      text-decoration: none;
+      color: white;
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    /* HOVER EFFECT */
+
+    .x-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #00ff88;
+
+      box-shadow:
+        0 8px 25px rgba(0, 255, 136, 0.2);
+    }
+
+    /* KEYBOARD FOCUS */
+
+    .x-card:focus-visible {
+      outline: 2px solid #00ff88;
+      outline-offset: 4px;
+    }
+
+    /* PROFILE IMAGE */
+
+    .x-card img {
+      width: 100px;
+      height: 100px;
+      min-width: 100px;
+
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+
+      background: #111;
+
+      transition: transform 0.3s ease;
+    }
+
+    /* IMAGE ZOOM */
+
+    .x-card:hover img {
+      transform: scale(1.08);
+    }
+
+    /* PROFILE INFO */
+
+    .x-info {
+      padding: 20px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .x-info b {
+      font-size: 16px;
+      color: white;
+      overflow-wrap: anywhere;
+    }
+
+    .x-info p {
+      font-size: 15px;
+      margin: 8px 0 0;
+      text-align: left;
+      color: #ccc;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 500px) {
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .x-card img {
+        width: 85px;
+        height: 85px;
+        min-width: 85px;
+      }
+
+      .x-info {
+        padding: 15px;
+      }
+
+    }
+
+    /* REDUCED MOTION */
+
+    @media (prefers-reduced-motion: reduce) {
+      .x-card,
+      .x-card img {
+        transition: none;
+      }
+
+      .x-card:hover {
+        transform: none;
+      }
+
+      .x-card:hover img {
+        transform: none;
+      }
+    }
+
+    /* FOOTER */
+
+    footer {
+      color: #555;
+      padding: 40px;
+      font-size: 12px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- PEPE -->
+
+  <img
+    class="pepe"
+    src="pepe.jpg"
+    alt="Pepe celebrating"
+  >
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <h1>CHARTZ<span>.PARTY</span></h1>
+
+    <p>
+      Real charts. Real setups. No fluff. Join the PARTY
+    </p>
+
+    <h2>🎉 🎊 🪅</h2>
+
+  </div>
+
+  <!-- OPTIONAL TELEGRAM BUTTON
+
+  <a class="btn" href="https://t.me/">
+    Join Telegram
+  </a>
+
+  -->
+
+  <!-- OPTIONAL FEATURE CARDS
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>📈 Live Setups</h3>
+      <p>BTC, ETH and alts with clear entry, SL and TP.</p>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Fast Alerts</h3>
+      <p>Get pinged the second a setup triggers.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Learn</h3>
+      <p>Understand why a trade works, not just copy it.</p>
+    </div>
+
+  </div>
+
+  -->
+
+  <!-- X PROFILES -->
+
+  <div class="x-section">
+
+    <h2>X Profiles</h2>
+
+    <div id="xList" class="x-list"></div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* PROFILE LIST */
+
+    const profiles = [
+
+      "https://x.com/TraderSveezy",
+      "https://x.com/MintScript_io",
+      "https://x.com/robw00ds",
+      "https://x.com/Frankie_HiNRG",
+      "https://x.com/micro_minimus",
+      "https://x.com/neilarora16",
+      "https://x.com/A_soultrades",
+      "https://x.com/Stefan_B_Trades",
+      "https://x.com/SailorManCrypto",
+      "https://x.com/astekz",
+      "https://x.com/LordMalkinzon",
+      "https://x.com/Bubbatrading9",
+      "https://x.com/0xLionsTrade",
+      "https://x.com/Positivity73132",
+      "https://x.com/lunanomacrypto",
+      "https://x.com/gxdma",
+      "https://x.com/Justpit5",
+      "https://x.com/Krypto_Eagle",
+      "https://x.com/Crypto_Scient",
+      "https://x.com/SJosephBurns",
+      "https://x.com/olivercharts",
+      "https://x.com/mystcapital",
+      "https://x.com/0xLionsTrade",
+      "https://x.com/follis_",
+      "https://x.com/Cirmit",
+      "https://x.com/Raizelxbt",
+      "https://x.com/raizeldegendesk",
+      "https://x.com/exitpumpBTC",
+      "https://x.com/Tradermayne",
+      "https://x.com/CryptoCred"
+
+    ];
+
+    /* GENERATE COLOR FROM USERNAME */
+
+    function colorFromUsername(username) {
+
+      let hash = 0;
+
+      for (let i = 0; i < username.length; i++) {
+
+        hash =
+          username.charCodeAt(i) +
+          ((hash << 5) - hash);
+
+        hash |= 0;
+
+      }
+
+      const hue = (hash >>> 0) % 360;
+
+      return `hsl(${hue}, 100%, 11%)`;
+
+    }
+
+    /* REMOVE DUPLICATES */
+
+    const uniqueProfiles = [...new Set(profiles)];
+
+    /* GENERATE PROFILE CARDS */
+
+    const list = document.getElementById("xList");
+
+    uniqueProfiles.forEach((url) => {
+
+      const handle = url.split("/").pop();
+
+      const a = document.createElement("a");
+
+      a.className = "x-card";
+
+      a.href = url;
+
+      a.target = "_blank";
+
+      a.rel = "noopener noreferrer";
+
+      /* STABLE USERNAME COLOR */
+
+      a.style.background = colorFromUsername(handle);
+
+      /* PROFILE IMAGE */
+
+      const img = document.createElement("img");
+
+      img.src = `https://unavatar.io/x/${handle}`;
+
+      img.alt = `@${handle}`;
+
+      img.loading = "lazy";
+
+      /* IMAGE FALLBACK */
+
+      img.onerror = () => {
+
+        img.onerror = null;
+
+        img.src = "default-avatar.png";
+
+      };
+
+      /* PROFILE NAME */
+
+      const info = document.createElement("div");
+
+      info.className = "x-info";
+
+      const name = document.createElement("b");
+
+      name.textContent = `@${handle}`;
+
+      info.appendChild(name);
+
+      /* BUILD CARD */
+
+      a.appendChild(img);
+
+      a.appendChild(info);
+
+      list.appendChild(a);
+
+    });
+
+  </script>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 chartz.party - All rights reserved
+  </footer>
+
+</body>
+</html>
+
+
+
+
+<!--
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,3 +553,7 @@ profiles.forEach((url) => {
   <footer>© 2026 chartz.party - All rights reserved</footer>
 </body>
 </html>
+
+
+
+-->
