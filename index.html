@@ -112,37 +112,42 @@
     }
 
     /* X PROFILE CARD */
+.x-card {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
 
-    .x-card {
-      background: #000;
-      border: 1px solid #222;
-      border-radius: 12px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  overflow: hidden;
+  text-decoration: none;
 
-      display: flex;
-      flex-direction: row;
-      align-items: center;
+  color: #151515;
 
-      text-align: left;
-      overflow: hidden;
+  position: relative;
 
-      text-decoration: none;
-      color: white;
+  box-shadow:
+    0 4px 15px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
-      transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
-    }
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
 
-    /* HOVER EFFECT */
+.x-card:hover {
+  transform: translateY(-5px) scale(1.025);
 
-    .x-card:hover {
-      transform: translateY(-4px) scale(1.02);
-      border-color: #00ff88;
+  box-shadow:
+    0 10px 30px rgba(255, 180, 255, 0.3),
+    0 0 20px rgba(180, 255, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
 
-      box-shadow:
-        0 8px 25px rgba(0, 255, 136, 0.2);
-    }
+.x-info b {
+  color: #151515;
+}
+
 
     /* KEYBOARD FOCUS */
 
@@ -172,6 +177,29 @@
     .x-card:hover img {
       transform: scale(1.08);
     }
+
+
+.x-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.45) 0%,
+    rgba(255,255,255,0.08) 45%,
+    transparent 65%
+  );
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.x-info {
+  position: relative;
+  z-index: 2;
+}
+
 
     /* PROFILE INFO */
 
@@ -332,7 +360,6 @@
       "https://x.com/astekz",
       "https://x.com/LordMalkinzon",
       "https://x.com/Bubbatrading9",
-      "https://x.com/0xLionsTrade",
       "https://x.com/Positivity73132",
       "https://x.com/lunanomacrypto",
       "https://x.com/gxdma",
@@ -353,27 +380,26 @@
 
     ];
 
-    /* GENERATE COLOR FROM USERNAME */
+    /* GENERATE COLOR FROM USERNAME
 
-    function colorFromUsername(username) {
 
-      let hash = 0;
+function colorFromUsername(username) {
+  let hash = 0;
 
-      for (let i = 0; i < username.length; i++) {
+  for (let i = 0; i < username.length; i++) {
+    hash = username.charCodeAt(i) + ((hash << 5) - hash);
+    hash |= 0;
+  }
 
-        hash =
-          username.charCodeAt(i) +
-          ((hash << 5) - hash);
+  const hue = (hash >>> 0) % 360;
+  const hue2 = (hue + 35) % 360;
 
-        hash |= 0;
-
-      }
-
-      const hue = (hash >>> 0) % 360;
-
-      return `hsl(${hue}, 100%, 11%)`;
-
-    }
+  return `linear-gradient(
+    135deg,
+    hsl(${hue}, 85%, 82%),
+    hsl(${hue2}, 90%, 72%)
+  )`;
+}
 
     /* REMOVE DUPLICATES */
 
