@@ -83,7 +83,7 @@ profiles.forEach((url) => {
   const handle = url.split("/").pop();
   const a = document.createElement("a");
   a.className = "x-card"; a.href = url; a.target = "_blank";
-  a.style.background = `hsl(${Math.floor(Math.random() * 3360)}, 100%, 21%)`;
+  a.style.background = `hsl(${Math.floor(Math.random() * 360)}, 100%, 11%)`;
   a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt="@${handle}"><div class="x-info"><b>@${handle}</b></div>`;
   list.appendChild(a);
 });
