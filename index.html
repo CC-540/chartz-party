@@ -26,7 +26,7 @@
   .x-info p { font-size:15px; margin:8px 0 0; text-align:left; color:#ccc; }
   @media (max-width:500px) { .x-card img { width:100px; height:100px; min-width:100px; } }
   footer { color:#555; padding:40px; font-size:12px; }
-  .top-logo { position:absolute; top:60px; left:60px; width:88px; height:88px; border-radius:5%; object-fit:cover; }
+  .top-logo { position:absolute; top:60px; left:60px; width:270px; height:380px; border-radius:5%; object-fit:cover; }
 </style>
 </head>
 <body>
@@ -82,7 +82,7 @@ profiles.forEach((url) => {
   const handle = url.split("/").pop();
   const a = document.createElement("a");
   a.className = "x-card"; a.href = url; a.target = "_blank";
-  a.style.background = `hsl(${Math.floor(Math.random() * 360)}, 50%, 50%)`;
+  a.style.background = `hsl(${Math.floor(Math.random() * 360)}, 20%, 20%)`;
   a.innerHTML = `<img src="https://unavatar.io/x/${handle}" alt="@${handle}"><div class="x-info"><b>@${handle}</b></div>`;
   list.appendChild(a);
 });
