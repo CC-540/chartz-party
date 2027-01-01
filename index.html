@@ -10,7 +10,6 @@
   <title>CHARTZ.PARTY - Trade Smarter</title>
 
   <style>
-
     /* GENERAL */
 
     body {
@@ -167,27 +166,34 @@
 
       background: #111;
 
-      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 2;
+
+      transition: filter 0.3s ease;
     }
 
-    /* IMAGE ZOOM */
+    /* IMAGE HOVER */
 
     .x-card:hover img {
-      transform: scale(1.08);
+      filter: brightness(1.08);
     }
 
-    /* GLOSSY SHINE */
+    /* GLOSSY SHINE - ONLY ON PASTEL AREA */
 
     .x-card::before {
       content: "";
       position: absolute;
-      inset: 0;
+
+      top: 0;
+      bottom: 0;
+      left: 100px;
+      right: 0;
 
       background: linear-gradient(
         120deg,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(255, 255, 255, 0.08) 45%,
-        transparent 65%
+        rgba(255, 255, 255, 0.35),
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 75%
       );
 
       pointer-events: none;
@@ -221,7 +227,6 @@
     /* MOBILE */
 
     @media (max-width: 500px) {
-
       h1 {
         font-size: 36px;
       }
@@ -236,6 +241,10 @@
         min-width: 85px;
       }
 
+      .x-card::before {
+        left: 85px;
+      }
+
       .x-info {
         padding: 15px;
       }
@@ -244,14 +253,12 @@
     /* REDUCED MOTION */
 
     @media (prefers-reduced-motion: reduce) {
-
       .x-card,
       .x-card img {
         transition: none;
       }
 
-      .x-card:hover,
-      .x-card:hover img {
+      .x-card:hover {
         transform: none;
       }
     }
@@ -263,7 +270,6 @@
       padding: 40px;
       font-size: 12px;
     }
-
   </style>
 </head>
 
@@ -280,7 +286,6 @@
   <!-- HERO -->
 
   <div class="hero">
-
     <h1>CHARTZ<span>.PARTY</span></h1>
 
     <p>
@@ -288,7 +293,6 @@
     </p>
 
     <h2>🎉 🎊 🪅</h2>
-
   </div>
 
   <!-- OPTIONAL TELEGRAM BUTTON
@@ -302,7 +306,6 @@
   <!-- OPTIONAL FEATURE CARDS
 
   <div class="cards">
-
     <div class="card">
       <h3>📈 Live Setups</h3>
       <p>BTC, ETH and alts with clear entry, SL and TP.</p>
@@ -317,7 +320,6 @@
       <h3>🧠 Learn</h3>
       <p>Understand why a trade works, not just copy it.</p>
     </div>
-
   </div>
 
   -->
@@ -325,17 +327,13 @@
   <!-- X PROFILES -->
 
   <div class="x-section">
-
     <h2>X Profiles</h2>
-
     <div id="xList" class="x-list"></div>
-
   </div>
 
   <!-- JAVASCRIPT -->
 
   <script>
-
     /* PROFILE LIST */
 
     const profiles = [
@@ -370,10 +368,9 @@
       "https://x.com/CryptoCred"
     ];
 
-    /* GENERATE PASTEL COLOR FROM USERNAME */
+    /* STABLE PASTEL GRADIENT FROM USERNAME */
 
     function colorFromUsername(username) {
-
       let hash = 0;
 
       for (let i = 0; i < username.length; i++) {
@@ -400,11 +397,9 @@
     const list = document.getElementById("xList");
 
     uniqueProfiles.forEach((url) => {
-
       const handle = url.split("/").pop();
 
       const a = document.createElement("a");
-
       a.className = "x-card";
       a.href = url;
       a.target = "_blank";
@@ -417,7 +412,6 @@
       /* PROFILE IMAGE */
 
       const img = document.createElement("img");
-
       img.src = `https://unavatar.io/x/${handle}`;
       img.alt = `@${handle}`;
       img.loading = "lazy";
@@ -443,17 +437,14 @@
 
       a.appendChild(img);
       a.appendChild(info);
-
       list.appendChild(a);
-
     });
-
   </script>
 
   <!-- FOOTER -->
 
   <footer>
-    © 2026 chartz.party - All rights reserved
+    © 2027 chartz.party - All rights reserved
   </footer>
 
 </body>
